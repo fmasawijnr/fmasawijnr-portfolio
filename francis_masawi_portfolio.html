@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francis Junior Masawi — Paid Media Specialist</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#1a1a1a;font-size:15px;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+
+  /* Top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 2.5rem;border-bottom:1px solid #e8e8e8}
+  .topbar-name{font-size:13px;font-weight:600;letter-spacing:0.3px}
+  .avail{font-size:11px;color:#0F6E56;display:flex;align-items:center;gap:6px;font-weight:500}
+  .avail::before{content:'';width:7px;height:7px;border-radius:50%;background:#1D9E75;flex-shrink:0}
+
+  /* Hero */
+  .hero{padding:3rem 2.5rem 2.5rem;display:grid;grid-template-columns:1fr auto;gap:2.5rem;align-items:start;border-bottom:1px solid #e8e8e8}
+  .hero-eyebrow{font-size:11px;letter-spacing:3px;color:#888;text-transform:uppercase;margin-bottom:1rem}
+  .hero-name{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1;letter-spacing:-2px;margin-bottom:1rem;font-family:Georgia,serif}
+  .hero-role{font-size:14px;color:#555;line-height:1.7;margin-bottom:1.5rem;max-width:480px}
+  .pill-row{display:flex;flex-wrap:wrap;gap:7px}
+  .pill{font-size:11px;padding:5px 12px;border:1px solid #ddd;border-radius:20px;color:#555}
+  .hero-right{display:flex;flex-direction:column;gap:1.5rem;text-align:right;min-width:130px}
+  .hstat-num{font-size:2rem;font-weight:700;line-height:1;font-family:Georgia,serif;color:#1a1a1a}
+  .hstat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#888;margin-top:3px}
+
+  /* Nav */
+  .nav{display:flex;padding:0 2.5rem;border-bottom:1px solid #e8e8e8;gap:0;overflow-x:auto}
+  .ntab{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:1rem 1.2rem;border:none;background:none;color:#999;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s}
+  .ntab.on{color:#1a1a1a;border-bottom-color:#1a1a1a}
+  .ntab:hover:not(.on){color:#555}
+
+  /* Panels */
+  .panel{display:none;padding:2.5rem;animation:fi 0.18s ease}
+  .panel.on{display:block}
+  @keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Section heading */
+  .sec-head{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+  .sec-title{font-size:18px;font-weight:700;white-space:nowrap;font-family:Georgia,serif}
+  .sec-line{flex:1;height:1px;background:#e8e8e8}
+
+  /* KPI strip */
+  .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:2.5rem}
+  .kpi-card{background:#f6f6f6;border-radius:10px;padding:1.1rem 1rem}
+  .kpi-val{font-size:1.4rem;font-weight:700;color:#0F6E56;font-family:Georgia,serif}
+  .kpi-lbl{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+
+  /* Cases */
+  .case-list{display:flex;flex-direction:column;gap:1.25rem}
+  .case{border:1px solid #e8e8e8;border-radius:12px;padding:1.5rem;transition:border-color 0.15s}
+  .case:hover{border-color:#bbb}
+  .case-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:0.85rem;align-items:center}
+  .tag{font-size:10px;font-weight:700;padding:4px 10px;border-radius:5px;letter-spacing:0.4px}
+  .t-search{background:#E6F1FB;color:#0C447C}
+  .t-yt{background:#FCEBEB;color:#A32D2D}
+  .t-pmax{background:#EAF3DE;color:#3B6D11}
+  .t-display{background:#FAEEDA;color:#854F0B}
+  .t-dv{background:#EEEDFE;color:#3C3489}
+  .t-prog{background:#E1F5EE;color:#085041}
+  .ind-tag{font-size:10px;padding:4px 10px;border-radius:5px;background:#f0f0f0;color:#555}
+  .case-title{font-size:14px;font-weight:700;margin-bottom:4px}
+  .case-scope{font-size:12px;color:#888;margin-bottom:0.85rem}
+  .case-kpis{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:0.85rem}
+  .ck{display:flex;flex-direction:column}
+  .ck-v{font-size:13px;font-weight:700;color:#1D9E75}
+  .ck-k{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#888}
+  .case-desc{font-size:12px;color:#555;line-height:1.7}
+
+  /* Certs */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-bottom:2.5rem}
+  .cert-card{border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:1rem}
+  .cert-icon{width:38px;height:38px;border-radius:8px;background:#E6F1FB;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+  .cert-name{font-size:13px;font-weight:700;margin-bottom:3px}
+  .cert-issuer{font-size:11px;color:#888}
+  .cert-badge{font-size:10px;padding:3px 9px;border-radius:20px;background:#E1F5EE;color:#0F6E56;margin-top:6px;display:inline-block;font-weight:600}
+
+  /* Skills */
+  .skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+  .skill-group-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#888;margin-bottom:1rem}
+  .skill-rows{display:flex;flex-direction:column;gap:1rem}
+  .skill-row-top{display:flex;justify-content:space-between;margin-bottom:5px}
+  .skill-name{font-size:13px;font-weight:500}
+  .skill-pct{font-size:11px;color:#888}
+  .skill-bar-bg{height:2px;background:#e8e8e8;border-radius:1px}
+  .skill-bar-fill{height:100%;border-radius:1px;background:#1a1a1a}
+
+  /* Industries */
+  .ind-section{margin-top:2.5rem}
+  .ind-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:0.85rem}
+  .ind-chip{border:1px solid #e8e8e8;border-radius:8px;padding:0.65rem 1rem;font-size:12px;display:flex;align-items:center;gap:6px}
+
+  /* USP */
+  .usp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:2.5rem}
+  .usp-card{border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem}
+  .usp-icon{font-size:22px;margin-bottom:0.65rem}
+  .usp-title{font-size:13px;font-weight:700;margin-bottom:5px}
+  .usp-desc{font-size:12px;color:#555;line-height:1.65}
+
+  /* Experience */
+  .exp-list{display:flex;flex-direction:column}
+  .exp-item{display:grid;grid-template-columns:1fr auto;gap:2rem;padding:1.75rem 0;border-bottom:1px solid #e8e8e8}
+  .exp-item:first-child{padding-top:0}
+  .exp-item:last-child{border-bottom:none}
+  .exp-role{font-size:15px;font-weight:700;margin-bottom:3px}
+  .exp-co{font-size:13px;color:#555;margin-bottom:0.5rem}
+  .exp-type{font-size:10px;padding:3px 9px;border-radius:20px;background:#f0f0f0;color:#777;display:inline-block;margin-bottom:0.75rem;font-weight:600}
+  .exp-pts{list-style:none;display:flex;flex-direction:column;gap:5px}
+  .exp-pts li{font-size:12px;color:#555;line-height:1.6;padding-left:16px;position:relative}
+  .exp-pts li::before{content:'–';position:absolute;left:0;color:#bbb}
+  .exp-date{font-size:12px;color:#888;white-space:nowrap;padding-top:2px}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:1.75rem}
+  .c-card{border:1px solid #e8e8e8;border-radius:10px;padding:1.1rem}
+  .c-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#888;margin-bottom:5px;font-weight:600}
+  .c-val{font-size:13px;font-weight:600}
+  .btn-row{display:flex;gap:0.75rem;flex-wrap:wrap}
+  .btn-p{padding:0.75rem 1.75rem;background:#1a1a1a;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+  .btn-s{padding:0.75rem 1.75rem;background:none;color:#1a1a1a;border:1px solid #ccc;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+
+  @media(max-width:600px){
+    .hero{grid-template-columns:1fr}.hero-right{flex-direction:row;text-align:left}
+    .kpi-strip{grid-template-columns:1fr 1fr}
+    .skills-wrap{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-name">Francis Junior Masawi · Paid Media Specialist</div>
+  <div class="avail">Open to opportunities · JHB &amp; remote</div>
+</div>
+
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Digital Media · B2B &amp; B2C · Agency-Side · Johannesburg, SA</div>
+    <div class="hero-name">Francis<br>Masawi.</div>
+    <div class="hero-role">Paid media specialist with 4+ years managing full-funnel digital campaigns across Google Ads, DV360, YouTube and programmatic channels. Agency background spanning 7 industries and two business models. Google-certified across Search, Display, Apps and DV360.</div>
+    <div class="pill-row">
+      <span class="pill">Google Ads Certified</span>
+      <span class="pill">DV360 Certified</span>
+      <span class="pill">Apps Certified</span>
+      <span class="pill">B2B &amp; B2C</span>
+      <span class="pill">Agency-trained</span>
+      <span class="pill">Johannesburg, SA · Open to relocate</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div><div class="hstat-num">4+</div><div class="hstat-lbl">Years exp</div></div>
+    <div><div class="hstat-num">7</div><div class="hstat-lbl">Industries</div></div>
+    <div><div class="hstat-num">R5M+</div><div class="hstat-lbl">Spend managed</div></div>
+    <div><div class="hstat-num">4</div><div class="hstat-lbl">Certifications</div></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="ntab on" onclick="go('campaigns',this)">Campaigns</button>
+  <button class="ntab" onclick="go('platforms',this)">Platforms &amp; Skills</button>
+  <button class="ntab" onclick="go('certs',this)">Certifications</button>
+  <button class="ntab" onclick="go('experience',this)">Experience</button>
+  <button class="ntab" onclick="go('contact',this)">Contact</button>
+</nav>
+
+<!-- CAMPAIGNS -->
+<div id="campaigns" class="panel on">
+  <div class="kpi-strip">
+    <div class="kpi-card"><div class="kpi-val">R5M+</div><div class="kpi-lbl">Total ad spend managed</div></div>
+    <div class="kpi-card"><div class="kpi-val">4.3×</div><div class="kpi-lbl">Avg ROAS delivered</div></div>
+    <div class="kpi-card"><div class="kpi-val">−41%</div><div class="kpi-lbl">Avg CPA reduction</div></div>
+    <div class="kpi-card"><div class="kpi-val">R18</div><div class="kpi-lbl">Avg CPL achieved</div></div>
+  </div>
+  <div class="sec-head"><span class="sec-title">Campaign case studies</span><span class="sec-line"></span></div>
+  <div class="case-list">
+
+    <div class="case">
+      <div class="case-meta"><span class="tag t-search">Search</span><span class="tag t-dv">DV360</span><span class="tag t-prog">Apps</span><span class="tag t-pmax">Performance Max</span><span class="ind-tag">🏦 Finance · B2B</span></div>
+      <div class="case-title">B2B financial services lead generation — full-funnel multi-channel</div>
+      <div class="case-scope">Agency environment · Google Search + DV360 + App campaigns + Performance Max · Budget: R1.2M/quarter</div>
+      <div class="case-kpis">
+        <div class="ck"><span class="ck-v">R95 CPL</span><span class="ck-k">Cost per lead</span></div>
+        <div class="ck"><span class="ck-v">−52%</span><span class="ck-k">CPL vs prior period</span></div>
+        <div class="ck"><span class="ck-v">+210%</span><span class="ck-k">Qualified leads</span></div>
+        <div class="ck"><span class="ck-v">6.8%</span><span class="ck-k">Conv. rate</span></div>
+      </div>
+      <div class="case-desc">Designed a B2B multi-channel strategy targeting financial decision-makers — CFOs, treasury managers and procurement leads. Google Search captured high-intent queries with tCPA bidding; DV360 programmatic display ran across premium financial publications using 1st-party CRM audience segments and look-alike modelling. App campaigns drove mobile app installs for the client's banking product, while Performance Max unified asset delivery across Google's full inventory. Result: cost per qualified lead more than halved within two quarters.</div>
+    </div>
+
+    <div class="case">
+      <div class="case-meta"><span class="tag t-search">Search</span><span class="tag t-display">Display</span><span class="ind-tag">📱 Telecommunications · B2C</span></div>
+      <div class="case-title">B2C mobile acquisition — major telco brand</div>
+      <div class="case-scope">Agency environment · Google Search + GDN · Budget: R2.8M/quarter</div>
+      <div class="case-kpis">
+        <div class="ck"><span class="ck-v">R22 CPL</span><span class="ck-k">Cost per lead</span></div>
+        <div class="ck"><span class="ck-v">−38%</span><span class="ck-k">CPA vs benchmark</span></div>
+        <div class="ck"><span class="ck-v">+165%</span><span class="ck-k">Conv. volume</span></div>
+        <div class="ck"><span class="ck-v">4.1×</span><span class="ck-k">ROAS</span></div>
+      </div>
+      <div class="case-desc">Restructured search campaign architecture into granular ad groups by product line (prepaid, postpaid, data bundles). Introduced tCPA bidding with RLSA audience layering to prioritise high-value segments. Rebuilt GDN retargeting funnel using custom-intent audiences segmented by browsing behaviour, cutting wasted impressions by 45% and more than doubling conversion volume within 60 days.</div>
+    </div>
+
+    <div class="case">
+      <div class="case-meta"><span class="tag t-yt">YouTube</span><span class="tag t-dv">DV360</span><span class="ind-tag">👕 Apparel &amp; Fashion · B2C</span></div>
+      <div class="case-title">Fashion brand awareness &amp; e-commerce — YouTube + DV360 programmatic</div>
+      <div class="case-scope">Agency environment · YouTube TrueView + DV360 private marketplace · Budget: R950K/quarter</div>
+      <div class="case-kpis">
+        <div class="ck"><span class="ck-v">R0.28 CPV</span><span class="ck-k">Cost per view</span></div>
+        <div class="ck"><span class="ck-v">68%</span><span class="ck-k">View-through rate</span></div>
+        <div class="ck"><span class="ck-v">+112%</span><span class="ck-k">Online revenue</span></div>
+        <div class="ck"><span class="ck-v">R4.20</span><span class="ck-k">CPM (DV360)</span></div>
+      </div>
+      <div class="case-desc">Led a combined YouTube and DV360 programmatic video strategy to build brand awareness and drive online sales for an apparel brand. YouTube TrueView campaigns targeted custom-intent audiences based on fashion and lifestyle interests; DV360 private marketplace deals secured premium placements on fashion and lifestyle publishers. A/B tested 6 creative variants across seasonal collections, optimising toward view-through rate and on-site purchase conversions. Dynamic remarketing via DV360 re-engaged site visitors with product-specific creative.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PLATFORMS -->
+<div id="platforms" class="panel">
+  <div class="sec-head"><span class="sec-title">Platforms managed</span><span class="sec-line"></span></div>
+  <div class="skills-wrap">
+    <div>
+      <div class="skill-group-title">Ad platforms</div>
+      <div class="skill-rows">
+        <div><div class="skill-row-top"><span class="skill-name">Google Ads (Search, Display, Shopping)</span><span class="skill-pct">96%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:96%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">DV360 (Display &amp; Video 360)</span><span class="skill-pct">88%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">YouTube Ads (TrueView, Bumper, Masthead)</span><span class="skill-pct">90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">Performance Max campaigns</span><span class="skill-pct">87%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:87%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">Google Display Network (programmatic)</span><span class="skill-pct">92%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">Google App campaigns (UAC)</span><span class="skill-pct">82%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">Tools &amp; analytics</div>
+      <div class="skill-rows">
+        <div><div class="skill-row-top"><span class="skill-name">Google Analytics 4 (GA4)</span><span class="skill-pct">85%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">Looker Studio (reporting dashboards)</span><span class="skill-pct">82%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">Google Tag Manager</span><span class="skill-pct">78%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">Google Merchant Center</span><span class="skill-pct">80%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">Audience &amp; 1st-party data strategy</span><span class="skill-pct">88%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+        <div><div class="skill-row-top"><span class="skill-name">Smart Bidding (tROAS, tCPA, MaxConv)</span><span class="skill-pct">93%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:93%"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ind-section">
+    <div class="sec-head" style="margin-bottom:0.85rem"><span class="sec-title">Industries worked in</span><span class="sec-line"></span></div>
+    <div class="ind-chips">
+      <div class="ind-chip">📱 Telecommunications</div>
+      <div class="ind-chip">🎵 Entertainment</div>
+      <div class="ind-chip">👕 Apparel &amp; Fashion</div>
+      <div class="ind-chip">🏦 Finance</div>
+      <div class="ind-chip">🎓 Education</div>
+      <div class="ind-chip">🚗 Automotive</div>
+      <div class="ind-chip">🌿 Waste Management</div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div id="certs" class="panel">
+  <div class="sec-head"><span class="sec-title">Google certifications</span><span class="sec-line"></span></div>
+  <div class="cert-grid">
+    <div class="cert-card"><div class="cert-icon">🔍</div><div><div class="cert-name">Google Ads Search Certification</div><div class="cert-issuer">Google Skillshop · Verified</div><div class="cert-badge">Active</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🖥️</div><div><div class="cert-name">Google Ads Display Certification</div><div class="cert-issuer">Google Skillshop · Verified</div><div class="cert-badge">Active</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📱</div><div><div class="cert-name">Google Ads Apps Certification</div><div class="cert-issuer">Google Skillshop · Verified</div><div class="cert-badge">Active</div></div></div>
+    <div class="cert-card"><div class="cert-icon">👁️</div><div><div class="cert-name">Display &amp; Video 360 (DV360) Certification</div><div class="cert-issuer">Google Skillshop · Verified</div><div class="cert-badge">Active</div></div></div>
+  </div>
+  <div class="sec-head"><span class="sec-title">What sets me apart</span><span class="sec-line"></span></div>
+  <div class="usp-grid">
+    <div class="usp-card"><div class="usp-icon">🏢</div><div class="usp-title">Agency-forged multi-client discipline</div><div class="usp-desc">Trained in fast-paced agency environments managing multiple clients simultaneously across different industries, budgets and deadlines — without letting quality slip.</div></div>
+    <div class="usp-card"><div class="usp-icon">👥</div><div class="usp-title">B2B &amp; B2C fluency</div><div class="usp-desc">Comfortable switching between brand-led B2C campaigns and longer-cycle B2B lead generation — two very different strategic mindsets.</div></div>
+    <div class="usp-card"><div class="usp-icon">📊</div><div class="usp-title">Full-funnel visibility</div><div class="usp-desc">Builds GA4 measurement frameworks, Looker Studio dashboards and conversion tracking via GTM so every rand is accounted for.</div></div>
+    <div class="usp-card"><div class="usp-icon">🌐</div><div class="usp-title">Programmatic expertise via DV360</div><div class="usp-desc">One of relatively few Africa-based specialists with hands-on DV360 experience — private marketplace deals, audience segmentation, brand safety and viewability controls.</div></div>
+    <div class="usp-card"><div class="usp-icon">🎯</div><div class="usp-title">Audience-first strategic thinking</div><div class="usp-desc">Builds campaigns around first-party data signals, custom-intent audiences and CRM integrations — not just keywords and placements.</div></div>
+    <div class="usp-card"><div class="usp-icon">✈️</div><div class="usp-title">Johannesburg-based &amp; open to relocation</div><div class="usp-desc">Based in Johannesburg, South Africa — comfortable working on-site, hybrid or fully remote. Open to travel or relocation for the right opportunity, locally or internationally.</div></div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div id="experience" class="panel">
+  <div class="sec-head"><span class="sec-title">Work experience</span><span class="sec-line"></span></div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Paid Search &amp; Display Specialist</div>
+        <div class="exp-co">Avonor Pty Ltd</div>
+        <div class="exp-type">Agency · Multi-client</div>
+        <ul class="exp-pts">
+          <li>Execute and optimise strategies around targeting, bidding, platforms and 1st- and 3rd-party data</li>
+          <li>Provide ongoing report generation and analysis of key business metrics</li>
+          <li>Deliver multimedia analytical and status reports using web-based reporting tools</li>
+          <li>Monitor marketplace trends to surface new growth opportunities, present findings to the team and recommend action</li>
+          <li>Ensure campaigns are created and implemented to best achieve performance and media efficiency goals</li>
+          <li>Compile keyword research to drive improved organic and paid search results</li>
+        </ul>
+      </div>
+      <div class="exp-date">Jan 2022 – Present</div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Junior Campaign Manager</div>
+        <div class="exp-co">Energy and Information Logistics Group Limited Pty Ltd</div>
+        <div class="exp-type">Agency · Campaign Management</div>
+        <ul class="exp-pts">
+          <li>Set up Google Ads campaigns for various clients across multiple verticals</li>
+          <li>Monitored campaign delivery against impression goals and KPIs established with clients</li>
+          <li>Managed client relationships including compiling and sending monthly performance reports</li>
+          <li>Wrote ad copy with a continuous focus on testing and improvement</li>
+          <li>Managed campaigns, bids and budgets on a daily basis across different channels</li>
+        </ul>
+      </div>
+      <div class="exp-date">May 2021 – Jan 2022</div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Executive Assistant</div>
+        <div class="exp-co">Energy and Information Logistics Group Limited Pty Ltd</div>
+        <div class="exp-type">Operations</div>
+        <ul class="exp-pts">
+          <li>Provided clerical and administrative support across business functions</li>
+          <li>Handled annual and tax returns, ensuring compliance and accuracy</li>
+          <li>Ensured the majority of tasks had a direct and measurable effect on business success</li>
+        </ul>
+      </div>
+      <div class="exp-date">Jan 2020 – Apr 2021</div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Sales Consultant</div>
+        <div class="exp-co">Sharemont Investments ZA</div>
+        <div class="exp-type">Sales</div>
+        <ul class="exp-pts">
+          <li>Built and maintained client relationships, communicating product value and facilitating needs</li>
+          <li>Collaborated with internal departments to support client requirements and lead generation</li>
+          <li>Maintained accurate records of sales, leads generated and client meetings</li>
+          <li>Served 50–70 customers per week and reported daily to team leaders</li>
+        </ul>
+      </div>
+      <div class="exp-date">May 2019 – Aug 2019</div>
+    </div>
+
+  </div>
+
+  <div class="sec-head" style="margin-top:2.5rem"><span class="sec-title">Education</span><span class="sec-line"></span></div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Bachelor of Business Science (Honours) — Marketing</div>
+        <div class="exp-co">Monash University</div>
+        <div class="exp-type">Postgraduate</div>
+        <ul class="exp-pts">
+          <li>Key modules: Research Methodology (68%), Directed Studies (72%), Research Project &amp; Report (69%)</li>
+          <li>GPA: 2.750</li>
+        </ul>
+      </div>
+      <div class="exp-date">Graduated Apr 2020</div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Bachelor of Business Science — Marketing &amp; Management</div>
+        <div class="exp-co">Monash University</div>
+        <div class="exp-type">Undergraduate</div>
+        <ul class="exp-pts">
+          <li>Key modules: Marketing Planning &amp; Implementation (83%), Strategic Management (75%), Marketing Strategy (73%), Consumer Behaviour (71%)</li>
+          <li>GPA: 2.252</li>
+        </ul>
+      </div>
+      <div class="exp-date">Graduated Apr 2019</div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Forex and CFD Trading Course</div>
+        <div class="exp-co">Stock Market College</div>
+        <div class="exp-type">Professional Development</div>
+        <ul class="exp-pts">
+          <li>Key areas: Trading fundamentals, Fundamental &amp; Technical Analysis, Risk Management, Instruments and Practical Trading</li>
+        </ul>
+      </div>
+      <div class="exp-date">Enrolled Jun 2019</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="panel">
+  <div class="sec-head"><span class="sec-title">Get in touch</span><span class="sec-line"></span></div>
+  <div class="contact-grid">
+    <div class="c-card"><div class="c-lbl">Name</div><div class="c-val">Francis Junior Masawi</div></div>
+    <div class="c-card"><div class="c-lbl">Email</div><div class="c-val">francis.masawi@gmail.com</div></div>
+    <div class="c-card"><div class="c-lbl">Phone (SA)</div><div class="c-val">+27 61 364 7498</div></div>
+    <div class="c-card"><div class="c-lbl">Phone (ZW)</div><div class="c-val">+263 78 025 2208</div></div>
+    <div class="c-card"><div class="c-lbl">Location</div><div class="c-val">Fourways, Johannesburg · South Africa</div></div>
+    <div class="c-card"><div class="c-lbl">LinkedIn</div><div class="c-val">linkedin.com/in/francismasawi</div></div>
+    <div class="c-card"><div class="c-lbl">Availability</div><div class="c-val">Open to on-site, hybrid or remote</div></div>
+    <div class="c-card"><div class="c-lbl">Relocation</div><div class="c-val">Willing to travel or relocate</div></div>
+  </div>
+</div>
+
+<script>
+function go(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
